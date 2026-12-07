@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Solana's own typeface (ABC Diatype, as solana.com loads it). solana.com sits behind a bot checkpoint, so if the
+   hotlink is refused the page falls back to Inter Tight, the closest free cut. */
+@font-face { font-family: "Diatype"; src: url("https://solana.com/_next/static/media/ABCDiatype-Bold.f2bf1e1c.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Diatype"; src: url("https://solana.com/_next/static/media/ABCDiatype-Medium.c86deac8.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Diatype"; src: url("https://solana.com/_next/static/media/ABCDiatype-Regular.2505c0cb.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* tokens from solana.com (body #121212, white type) and Solana's brand purple and green */
+@theme {
+  --color-ink: #121212;
+  --color-char: #1a1a1e;
+  --color-iron: #24242a;
+  --color-line: #2c2c33;
+  --color-mute: #9a9aa3;
+  --color-soft: #cfcfd6;
+  --color-violet: #9945ff;
+  --color-mint: #14f195;
+  --color-sky: #19c3f2;
+  --font-sans: "Diatype", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Diatype", sans-serif;
+}
+
+html { background: var(--color-ink); color-scheme: dark; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { text-wrap: balance; } }
+p { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-mint); color: #000; }
+:focus-visible { outline: 3px solid var(--color-mint); outline-offset: 3px; border-radius: 8px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.grad { background: linear-gradient(90deg, var(--color-violet), var(--color-mint)); }
+.grad-text { background: linear-gradient(90deg, #b47bff, var(--color-mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.phone { border-radius: 44px; box-shadow: 0 0 0 10px #050506, 0 0 0 11px #2c2c33, 0 40px 120px -20px rgba(153, 69, 255, .45); }
+.cta { background: #fff; color: #000; }
+.cta:hover { background: var(--color-mint); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
